@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parakh Masters of Photographics | Lucknow</title>
+<meta name="description" content="Parakh Masters of Photographics — Premium photography studio in Gomti Nagar, Lucknow. Wedding, Fashion, Product & Academy.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Parakh Masters of Photographics","telephone":"+918689875523","address":{"@type":"PostalAddress","streetAddress":"Gomti Nagar","addressLocality":"Lucknow","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"priceRange":"₹₹₹"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Italiana&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN SYSTEM ============ */
+:root {
+  --bg:        #1A1614;
+  --bg2:       #211D1A;
+  --bg3:       #2A2420;
+  --surface:   #302B27;
+  --border:    rgba(212,180,140,0.15);
+  --border2:   rgba(212,180,140,0.25);
+  --gold:      #D4AF37;
+  --gold2:     #F1CB58;
+  --gold3:     #FFDF73;
+  --cream:     #FFFFFF;
+  --text:      #F8F5F2;
+  --text2:     #D4CDCA;
+  --text3:     #A39B95;
+  --red:       #C0392B;
+  --green:     #25D366;
+
+  --f-display: 'Cinzel', serif;
+  --f-serif:   'Italiana', serif;
+  --f-body:    'Inter', sans-serif;
+
+  --ease1: cubic-bezier(0.16,1,0.3,1);
+  --ease2: cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--f-body);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+body.intro-lock{overflow:hidden}
+
+/* ======== CINEMATIC INTRO ======== */
+.cine-intro{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  background:#050404;pointer-events:auto;
+  overflow:hidden;
+}
+.cine-bar{
+  position:absolute;left:0;right:0;height:50%;background:#050404;
+  z-index:1;transition:transform 1.3s cubic-bezier(.76,0,.24,1);
+  will-change:transform;
+}
+.cine-bar.top{top:0;transform-origin:top}
+.cine-bar.bot{bottom:0;transform-origin:bottom}
+.cine-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  padding:0 2rem;text-align:center;
+  transition:opacity .5s ease,filter .5s ease;
+}
+.cine-logo-icon{
+  width:clamp(48px,10vw,80px);
+  height:clamp(38px,8vw,65px);
+  fill:none;stroke:var(--gold);stroke-width:2px;
+  stroke-linecap:square;stroke-linejoin:miter;
+  margin-bottom:clamp(14px,3vw,25px);
+}
+.cine-logo-path{
+  stroke-dasharray:450;stroke-dashoffset:450;
+  animation:drawLogo 2s cubic-bezier(.25,.46,.45,.94) forwards .2s;
+}
+.cine-title{
+  font-family:var(--f-display);
+  font-size:clamp(2.4rem,10vw,5.5rem);
+  color:var(--gold);letter-spacing:.12em;line-height:1;
+  opacity:0;transform:scale(1.04);filter:blur(4px);
+  animation:cineTitleAnim 2s var(--ease2) .7s forwards;
+  white-space:nowrap;
+}
+.cine-tagline{
+  font-family:var(--f-body);
+  font-size:clamp(7px,1.8vw,10px);
+  letter-spacing:clamp(.3em,.6vw,.65em);
+  margin-left:.3em;text-transform:uppercase;
+  color:#D4CDCA;margin-top:clamp(10px,2vw,15px);
+  opacity:0;filter:blur(3px);
+  animation:cineTagAnim 2s var(--ease2) 1.4s forwards;
+}
+@keyframes cineTitleAnim{
+  0%{opacity:0;transform:scale(1.04);filter:blur(4px)}
+  100%{opacity:1;transform:scale(1);filter:blur(0)}
+}
+@keyframes cineTagAnim{from{opacity:0;filter:blur(3px)}to{opacity:.8;filter:blur(0)}}
+.cine-intro.loaded{pointer-events:none}
+.cine-intro.loaded .cine-content{opacity:0;filter:blur(8px)}
+.cine-intro.loaded .cine-bar.top{transform:translateY(-100%);transition-delay:.45s}
+.cine-intro.loaded .cine-bar.bot{transform:translateY(100%);transition-delay:.45s}
+
+/* ======== CUSTOM CURSOR (desktop only) ======== */
+#cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:normal}
+#cursor-ring{position:fixed;width:38px;height:38px;border:1px solid rgba(200,151,90,.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .12s ease;mix-blend-mode:normal}
+@media(hover:none){#cursor,#cursor-ring{display:none!important}body{cursor:auto!important}a,button,[role=button]{cursor:pointer!important}}
+
+/* ======== MARQUEE ======== */
+.mbar{position:fixed;top:0;left:0;right:0;height:28px;background:var(--gold);z-index:9000;overflow:hidden;display:flex;align-items:center}
+.mtrack{display:flex;white-space:nowrap;animation:mtick 38s linear infinite}
+.mtrack span{font-family:var(--f-body);font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--bg);padding:0 2rem}
+.mtrack .mdot{padding:0;opacity:.5;font-size:7px}
+@keyframes mtick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ======== SCROLL PROGRESS & EFFECTS ======== */
+.scroll-progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold3),var(--gold));z-index:9001;width:0%;box-shadow:0 0 10px rgba(212,175,55,.6);border-radius:0 2px 2px 0}
+.scroll-bg-text{position:fixed;top:30%;left:0;font-size:clamp(10rem,25vw,18rem);font-family:var(--f-display);color:rgba(212,175,55,.015);white-space:nowrap;pointer-events:none;z-index:0;user-select:none;will-change:transform}
+.ambient-orb{position:fixed;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.06) 0%,transparent 70%);filter:blur(80px);pointer-events:none;z-index:0;will-change:transform;top:10%;right:-10%}
+
+/* ======== NAV ======== */
+nav{position:fixed;top:28px;left:0;right:0;z-index:8000;padding:0.8rem 5vw;display:flex;align-items:center;justify-content:space-between;transition:all .5s var(--ease2)}
+nav.stuck{background:rgba(20,17,15,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.8rem 5vw;border-top:1px solid rgba(212,175,55,.25)}
+.nav-logo{text-decoration:none;display:flex;align-items:center;gap:1.2rem}
+.nav-logo-icon{width:40px;height:32px;fill:none;stroke:var(--gold);stroke-width:5px;stroke-linecap:square;stroke-linejoin:miter}
+.logo-path{stroke-dasharray:450;stroke-dashoffset:450;animation:drawLogo 2.5s cubic-bezier(.25,.46,.45,.94) forwards .2s}
+@keyframes drawLogo{to{stroke-dashoffset:0}}
+.nav-logo-text{display:flex;flex-direction:column;justify-content:center}
+.nav-logo-m{font-family:var(--f-display);font-size:1.6rem;color:var(--gold);line-height:1;letter-spacing:.06em}
+.nav-logo-s{font-family:var(--f-body);font-size:8px;letter-spacing:.45em;text-transform:uppercase;color:var(--text2);margin-top:2px}
+.nav-links{display:flex;gap:3rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
+.nav-links a{font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--text);text-decoration:none;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s var(--ease2)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:1.2rem}
+.nav-admin{font-size:10px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--text2);text-decoration:none;border:1px solid var(--border2);padding:.6rem 1.4rem;transition:all .3s;display:flex;align-items:center;gap:8px}
+.nav-admin i{font-style:normal;font-size:12px;color:var(--text2);transition:color .3s}
+.nav-admin:hover{border-color:var(--gold);color:var(--text)}
+.nav-admin:hover i{color:var(--gold)}
+.nav-book{position:relative;overflow:hidden;font-size:10px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;background:var(--gold);color:var(--bg);padding:.7rem 1.8rem;text-decoration:none;transition:transform .3s,background .3s}
+.nav-book::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:btnShine 4s infinite 2s}
+@keyframes btnShine {0%{left:-100%}20%{left:200%}100%{left:200%}}
+.nav-book:hover{background:var(--gold2);transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:none;padding:4px}
+.hbg span{width:22px;height:1px;background:var(--text);display:block;transition:.3s}
+
+/* ======== HERO ======== */
+#hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:center;overflow:hidden;perspective:1000px;padding-top:92px;padding-bottom:80px;box-sizing:border-box}
+
+/* 3D rotating aperture background */
+.hero-aperture{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+.aperture-ring{position:absolute;border-radius:50%;border:1px solid rgba(200,151,90,.08);animation:aRotate 25s linear infinite}
+.aperture-ring:nth-child(1){width:600px;height:600px;animation-duration:30s}
+.aperture-ring:nth-child(2){width:800px;height:800px;animation-duration:40s;animation-direction:reverse;border-color:rgba(200,151,90,.05)}
+.aperture-ring:nth-child(3){width:1100px;height:1100px;animation-duration:60s;border-color:rgba(200,151,90,.03)}
+.aperture-ring:nth-child(4){width:1500px;height:1500px;animation-duration:90s;animation-direction:reverse;border-color:rgba(200,151,90,.02)}
+@keyframes aRotate{0%{transform:rotate(0) rotateX(75deg)}100%{transform:rotate(360deg) rotateX(75deg)}}
+
+/* gradient overlays */
+.hero-fade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(26,22,20,.1) 0%,rgba(26,22,20,.7) 100%);z-index:1}
+.hero-fade2{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 50%);z-index:1}
+
+.hero-content{position:relative;z-index:2;padding:0 7vw;max-width:960px;width:100%;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.9rem;margin-bottom:2rem;opacity:0;animation:slideUp 1s var(--ease1) .3s forwards}
+.hero-tag::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0;box-shadow:0 0 10px var(--gold)}
+.hero-h1{font-family:var(--f-display);font-size:clamp(4rem,9vw,9.5rem);line-height:1;color:var(--cream);margin-bottom:.6rem;opacity:0;clip-path:polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);animation:textReveal 1.2s var(--ease1) .4s forwards}
+.hero-h1 .gold-word{color:var(--gold);display:block;-webkit-text-stroke:0px;animation:elegantGlow 6s ease-in-out infinite}
+@keyframes elegantGlow {
+  0%,100% { filter: drop-shadow(0 0 0px transparent); color: var(--gold); }
+  50% { filter: drop-shadow(0 0 12px rgba(212,175,55,0.3)); color: var(--gold2); }
+}
+.hero-h1 .outline-word{-webkit-text-stroke:1px rgba(255,255,255,.3);color:transparent;display:block;transition:all 0.5s ease}
+.hero-h1 .outline-word:hover{color:rgba(255,255,255,0.1);-webkit-text-stroke:1px var(--gold)}
+.hero-desc{font-family:var(--f-body);font-size:1.05rem;line-height:1.8;color:var(--text2);max-width:440px;margin-bottom:2.5rem;font-weight:400;opacity:0;animation:slideUp 1s var(--ease1) .7s forwards}
+.hero-btns{display:flex;gap:1.5rem;flex-wrap:wrap;opacity:0;animation:slideUp 1s var(--ease1) .9s forwards}
+
+/* Scroll indicator */
+.scroll-ind{position:absolute;bottom:3rem;left:7vw;z-index:2;display:flex;align-items:center;gap:1rem;opacity:0;animation:slideUp 1s var(--ease1) 1.5s forwards}
+.scroll-line{width:50px;height:1px;background:var(--border2);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{left:-100%}100%{left:100%}}
+.scroll-txt{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3)}
+
+/* Hero stats */
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--border);background:rgba(26,22,20,.7);backdrop-filter:blur(20px)}
+.hstat{flex:1;min-width:80px;text-align:center;padding:1rem .6rem;border-right:1px solid var(--border)}
+.hstat:last-child{border:none}
+.hstat-n{font-family:var(--f-display);font-size:clamp(1.4rem,3.5vw,2.4rem);color:var(--gold);line-height:1}
+.hstat-l{font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+/* ======== BUTTONS ======== */
+.btn-primary{display:inline-flex;align-items:center;gap:.7rem;font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:var(--gold);color:var(--bg);padding:1rem 2.4rem;border:none;cursor:none;font-weight:600;font-family:var(--f-body);text-decoration:none;position:relative;overflow:hidden;transition:all .3s}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .5s}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 15px 40px rgba(200,151,90,.35)}
+.btn-primary:hover::before{left:100%}
+.btn-outline{display:inline-flex;align-items:center;gap:.7rem;font-size:10px;letter-spacing:.22em;text-transform:uppercase;background:transparent;color:var(--text);padding:1rem 2.4rem;border:1px solid var(--border2);cursor:none;font-family:var(--f-body);text-decoration:none;transition:all .3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* ======== SECTIONS ======== */
+.sec{padding:8rem 7vw}
+.sec-tag{font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.sec-tag::before{content:'';width:2rem;height:1px;background:var(--gold);flex-shrink:0}
+.sec-tag.center{justify-content:center}
+.sec-tag.center::before{display:none}
+.sec-h2{font-family:var(--f-display);font-size:clamp(3rem,5vw,5.5rem);line-height:1;color:var(--cream);margin-bottom:1.5rem}
+.sec-h2 em{color:var(--gold);font-style:normal;animation:elegantGlow 6s ease-in-out infinite}
+.sec-body{font-family:var(--f-body);font-size:1rem;line-height:1.85;color:var(--text2);max-width:520px;font-weight:300}
+
+/* ======== REVEAL ======== */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease2),transform 1s var(--ease2)}
+.rv.in{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.45s}
+.rv-left{opacity:0;transform:translateX(-40px);transition:opacity 1s var(--ease2),transform 1s var(--ease2)}
+.rv-left.in{opacity:1;transform:translateX(0)}
+.rv-right{opacity:0;transform:translateX(40px);transition:opacity 1s var(--ease2),transform 1s var(--ease2)}
+.rv-right.in{opacity:1;transform:translateX(0)}
+.rv-scale{opacity:0;transform:scale(.95);transition:opacity 1s var(--ease2),transform 1s var(--ease2)}
+.rv-scale.in{opacity:1;transform:scale(1)}
+
+@keyframes textReveal{to{opacity:1;clip-path:polygon(0 0, 100% 0, 100% 100%, 0% 100%);transform:translateY(0)}}
+.rv-right{opacity:0;transform:translateX(60px);transition:opacity .9s var(--ease1),transform .9s var(--ease1)}
+.rv-right.in{opacity:1;transform:translateX(0)}
+.rv-scale{opacity:0;transform:scale(.9);transition:opacity .9s var(--ease1),transform .9s var(--ease1)}
+.rv-scale.in{opacity:1;transform:scale(1)}
+
+/* ======== ABOUT ======== */
+#about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:0}
+.about-img-col{position:relative;height:700px;overflow:hidden}
+.about-img-col img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease2)}
+.about-img-col:hover img{transform:scale(1.04)}
+/* 3D tilt overlay */
+.about-img-col::after{content:'PARAKH';font-family:var(--f-display);font-size:10rem;position:absolute;bottom:-1rem;right:-1rem;color:rgba(200,151,90,.06);line-height:1;pointer-events:none;letter-spacing:-.01em}
+.about-img-badge{position:absolute;top:2rem;left:2rem;background:var(--gold);color:var(--bg);padding:.8rem 1.2rem;z-index:2}
+.about-img-badge-n{font-family:var(--f-display);font-size:2.5rem;line-height:1}
+.about-img-badge-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.about-text-col{padding:7rem 6vw 7rem 5vw;background:var(--bg2)}
+.about-quote{font-family:var(--f-serif);font-size:clamp(1.3rem,2.5vw,1.9rem);color:var(--text);line-height:1.6;border-left:3px solid var(--gold);padding-left:2rem;margin:2.5rem 0;font-style:italic}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:3rem}
+.astat{background:var(--bg2);padding:1.5rem 2rem;transition:background .3s}
+.astat:hover{background:var(--bg3)}
+.astat-n{font-family:var(--f-display);font-size:2.8rem;color:var(--gold);line-height:1}
+.astat-l{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-top:4px}
+
+/* ======== PORTFOLIO ======== */
+#portfolio{background:var(--bg);padding-bottom:0}
+.port-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:2rem;padding:0 7vw}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.fp{font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:.5rem 1.2rem;background:transparent;border:1px solid var(--border);color:var(--text3);cursor:none;transition:all .3s;font-family:var(--f-body)}
+.fp:hover,.fp.on{border-color:var(--gold);color:var(--gold);background:rgba(200,151,90,.06)}
+
+/* PORTFOLIO FEED — horizontal 9:11 portrait cards */
+.port-feed-wrap{position:relative;overflow:hidden}
+.port-feed{
+  display:flex;
+  gap:10px;
+  overflow-x:scroll;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  padding:0 7vw;
+  cursor:grab;
+  user-select:none;
+}
+.port-feed.dragging{cursor:grabbing;scroll-behavior:auto}
+.port-feed::-webkit-scrollbar{display:none}
+/* 6 cards visible on large desktop */
+.pf-card{
+  flex:0 0 calc((100vw - 14vw - 50px) / 6);
+  aspect-ratio:9/11;
+  position:relative;
+  overflow:hidden;
+  scroll-snap-align:start;
+  border-radius:2px;
+  flex-shrink:0;
+}
+.pf-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .65s var(--ease2),filter .4s}
+.pf-card:hover img{transform:scale(1.07);filter:brightness(.55)}
+.pf-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,7,.92) 0%,transparent 60%);display:flex;flex-direction:column;justify-content:flex-end;padding:.9rem 1rem;opacity:0;transition:opacity .4s}
+.pf-card:hover .pf-ov{opacity:1}
+.pf-cat{font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.pf-title{font-family:var(--f-display);font-size:clamp(.75rem,1.1vw,1rem);color:var(--cream);line-height:1.1}
+/* feed nav */
+.pf-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(20,17,14,.85);border:1px solid var(--border2);color:var(--gold);width:40px;height:72px;display:flex;align-items:center;justify-content:center;cursor:none;font-size:1.4rem;transition:all .3s;backdrop-filter:blur(14px)}
+.pf-nav:hover{background:rgba(200,151,90,.2);color:var(--gold3);border-color:var(--gold)}
+.pf-nav-l{left:0;border-left:none;border-radius:0 2px 2px 0}
+.pf-nav-r{right:0;border-right:none;border-radius:2px 0 0 2px}
+@media(max-width:1200px){
+  .pf-card{flex:0 0 calc((100vw - 14vw - 40px) / 5)}
+}
+@media(max-width:960px){
+  .pf-card{flex:0 0 calc((100vw - 14vw - 30px) / 3)}
+}
+@media(max-width:580px){
+  .pf-card{flex:0 0 calc((100vw - 10vw - 10px) / 2)}
+  .port-feed{padding:0 5vw;gap:6px}
+}
+
+/* FULLSCREEN MODAL */
+.port-modal{position:fixed;inset:0;z-index:9999;background:rgba(10,8,7,.96);display:none;align-items:center;justify-content:center;padding:2rem;backdrop-filter:blur(8px)}
+.port-modal.open{display:flex;animation:fadeIn .4s ease}
+.pm-inner{max-width:1000px;width:100%;max-height:90vh;position:relative}
+.pm-close{position:absolute;top:-2.5rem;right:0;background:none;border:none;color:var(--text2);font-size:1.8rem;cursor:none;transition:color .3s}
+.pm-close:hover{color:var(--gold)}
+.pm-img{width:100%;max-height:75vh;object-fit:contain;display:block}
+.pm-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;flex-wrap:wrap;gap:1rem}
+.pm-title{font-family:var(--f-display);font-size:2rem;color:var(--cream)}
+.pm-cat{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ======== SERVICES ======== */
+#services{background:var(--bg2)}
+.svc-header{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin-bottom:5rem;padding-bottom:5rem;border-bottom:1px solid var(--border)}
+.svc-big{font-family:var(--f-display);font-size:clamp(6rem,12vw,14rem);color:rgba(200,151,90,.06);line-height:.85;text-align:right;letter-spacing:-.02em}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.sc{background:var(--bg2);padding:2.8rem 2.5rem;position:relative;overflow:hidden;cursor:none;transition:background .35s}
+.sc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,151,90,.06),transparent);opacity:0;transition:opacity .4s}
+.sc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s var(--ease2)}
+.sc:hover{background:var(--bg3)}
+.sc:hover::before{opacity:1}
+.sc:hover::after{width:100%}
+/* 3D number */
+.sc-num{font-family:var(--f-display);font-size:5rem;color:rgba(200,151,90,.08);line-height:1;margin-bottom:.5rem;transform:perspective(200px) rotateY(-15deg);transition:transform .5s}
+.sc:hover .sc-num{transform:perspective(200px) rotateY(0deg);color:rgba(200,151,90,.15)}
+.sc-ico{font-size:1.8rem;margin-bottom:1rem}
+.sc-name{font-family:var(--f-display);font-size:2rem;color:var(--cream);margin-bottom:.7rem;letter-spacing:.02em}
+.sc-desc{font-size:.88rem;line-height:1.8;color:var(--text2);font-weight:300}
+.sc-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);transition:gap .3s}
+.sc:hover .sc-link{gap:1rem}
+
+/* ======== SCARCITY ======== */
+.scarcity{background:var(--gold);padding:1rem 7vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.sc-bar-t{font-family:var(--f-display);font-size:1.6rem;color:var(--bg);letter-spacing:.02em}
+.sc-bar-s{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(26,22,20,.6);margin-top:1px}
+.sc-dot{width:8px;height:8px;border-radius:50%;background:var(--bg);opacity:.6;animation:bl 1.5s ease infinite;display:inline-block;margin-right:.5rem}
+@keyframes bl{0%,100%{opacity:.6}50%{opacity:.15}}
+.sc-bar-r{display:flex;align-items:center;gap:1rem}
+.sc-bar-btn{background:var(--bg);color:var(--gold);padding:.7rem 1.8rem;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--f-body);border:none;cursor:none;font-weight:600;text-decoration:none;transition:all .3s}
+.sc-bar-btn:hover{background:rgba(26,22,20,.8)}
+
+/* ======== ACADEMY ======== */
+#academy{background:var(--bg3);display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.ac-left{padding:8rem 5vw 8rem 7vw;display:flex;flex-direction:column;justify-content:center}
+.ac-tag-badge{display:inline-flex;align-items:center;gap:.6rem;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);border:1px solid rgba(192,57,43,.35);padding:.45rem 1rem;margin-bottom:2rem;width:fit-content;animation:pulseR 2.5s ease infinite}
+@keyframes pulseR{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.15)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+.ac-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:bl 1.5s ease infinite}
+.ac-feats{display:flex;flex-direction:column;gap:1rem;margin:2.5rem 0}
+.ac-feat{display:flex;gap:1.2rem;align-items:flex-start;padding:1.2rem 1.5rem;border-left:2px solid var(--border);background:rgba(200,151,90,.02);transition:all .35s;cursor:none}
+.ac-feat:hover{border-left-color:var(--gold);background:rgba(200,151,90,.05);transform:translateX(6px)}
+.ac-feat-i{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.ac-feat-t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);margin-bottom:3px}
+.ac-feat-d{font-size:.88rem;color:var(--text2);line-height:1.7;font-weight:300}
+.ac-right{background:var(--bg2);padding:0;display:flex;align-items:center;justify-content:center}
+.ac-card{width:100%;height:100%;display:flex;flex-direction:column}
+.ac-card-top{background:var(--gold);padding:3rem 3.5rem;position:relative;overflow:hidden;flex-shrink:0}
+/* 3D shine effect */
+.ac-card-top::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent 0deg,rgba(255,255,255,.08) 60deg,transparent 120deg);animation:shineRot 6s linear infinite;pointer-events:none}
+@keyframes shineRot{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.ac-card-title{font-family:var(--f-display);font-size:3.5rem;color:var(--bg);line-height:.9;position:relative}
+.ac-card-sub{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(26,22,20,.55);margin-top:.5rem;position:relative}
+.ac-card-body{padding:2.5rem 3.5rem;flex:1;display:flex;flex-direction:column;justify-content:center}
+.ac-row{display:flex;justify-content:space-between;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.ac-row:last-of-type{border:none}
+.ac-key{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3)}
+.ac-val{font-family:var(--f-display);font-size:1.3rem;color:var(--cream)}
+.seat-track{width:100%;height:4px;background:var(--border);margin:1rem 0 .5rem;overflow:hidden;border-radius:2px}
+.seat-fill{height:100%;width:78%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;animation:seatAnim 2s ease-out 1s both}
+@keyframes seatAnim{from{width:0}to{width:78%}}
+.seat-note{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.ac-card-foot{padding:0 3.5rem 3rem}
+
+/* ======== TESTIMONIALS ======== */
+#testimonials{background:var(--bg)}
+.testi-top{display:grid;grid-template-columns:1fr 2fr;gap:5vw;margin-bottom:5rem;padding-bottom:4rem;border-bottom:1px solid var(--border);align-items:end}
+.trust-row{display:flex;gap:1px;background:var(--border)}
+.trust-c{flex:1;background:var(--bg2);padding:1.3rem .8rem;text-align:center;transition:background .3s}
+.trust-c:hover{background:var(--bg3)}
+.trust-n{font-family:var(--f-display);font-size:2.2rem;color:var(--gold);line-height:1}
+.trust-l{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+/* Testimonial cards with 3D hover */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tc{background:var(--bg2);border:1px solid var(--border);padding:2.5rem 2.2rem;transition:all .4s var(--ease2);transform-style:preserve-3d;cursor:none}
+.tc:hover{border-color:var(--border2);transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.stars{color:var(--gold);font-size:11px;letter-spacing:.2em;margin-bottom:1.2rem}
+.tq{font-family:var(--f-display);font-size:5rem;color:var(--border2);line-height:.6;margin-bottom:.8rem}
+.tt{font-family:var(--f-body);font-size:.95rem;line-height:1.85;color:var(--text2);font-weight:300;margin-bottom:2rem;font-style:italic}
+.ta{display:flex;align-items:center;gap:1rem}
+.tav{width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:1rem;color:var(--gold);flex-shrink:0}
+.tname{font-size:12px;color:var(--cream);letter-spacing:.04em}
+.trole{font-size:10px;color:var(--text3);margin-top:2px}
+
+/* ======== CONTACT ======== */
+#contact{background:var(--bg2)}
+.contact-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:7vw;align-items:start}
+.ci-list{display:flex;flex-direction:column}
+.ci-item{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border);transition:padding .3s}
+.ci-item:first-child{border-top:1px solid var(--border)}
+.ci-item:hover{padding-left:.5rem}
+.ci-ico{font-size:1.1rem;flex-shrink:0;margin-top:2px;color:var(--gold)}
+.ci-lbl{font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.ci-val{font-size:1rem;color:var(--text);line-height:1.5}
+.ci-val a{color:var(--gold);text-decoration:none}
+.map-box{margin-top:2rem;height:180px;background:var(--bg3);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;transition:border-color .3s}
+.map-box:hover{border-color:var(--border2)}
+.map-lnk{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.map-lnk:hover{border-color:var(--gold)}
+/* Form */
+.cform{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.cf-full{grid-column:1/-1}
+.cfg{display:flex;flex-direction:column;background:var(--bg2)}
+.cfl{font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);padding:.9rem 1.3rem 0}
+.cfi,.cfs,.cfta{font-family:var(--f-body);font-size:.95rem;background:transparent;border:none;padding:.4rem 1.3rem 1rem;color:var(--text);outline:none;transition:background .3s;width:100%;-webkit-appearance:none;border-radius:0}
+.cfg:focus-within{background:var(--bg3)}
+.cfi::placeholder,.cfta::placeholder{color:var(--text3);font-weight:300}
+.cfs option{background:var(--bg2);color:var(--text)}
+.cfta{resize:vertical;min-height:90px}
+.cfsub{background:var(--gold);padding:1.4rem;font-family:var(--f-body);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--bg);border:none;cursor:none;transition:all .3s;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.7rem}
+.cfsub:hover{background:var(--gold2);letter-spacing:.3em}
+
+/* ======== FOOTER ======== */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:5rem 7vw 2.5rem}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4vw;padding-bottom:4rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.ft-logo{font-family:var(--f-display);font-size:2.5rem;color:var(--gold);letter-spacing:.05em;display:block}
+.ft-logo-s{font-size:8px;letter-spacing:.35em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+.ft-desc{font-size:.9rem;line-height:1.8;color:var(--text3);margin-top:1.2rem;max-width:270px;font-weight:300}
+.ft-soc{display:flex;gap:.7rem;margin-top:1.8rem}
+.ft-s{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:9.5px;text-decoration:none;transition:all .3s;font-family:var(--f-body)}
+.ft-s:hover{border-color:var(--gold);color:var(--gold)}
+.ft-ch{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.ft-lnks{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.ft-lnks a{font-size:.9rem;color:var(--text3);text-decoration:none;transition:color .3s;font-weight:300}
+.ft-lnks a:hover{color:var(--cream)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.ft-copy{font-size:10px;letter-spacing:.1em;color:var(--text3);opacity:.5}
+
+/* ======== STICKY / FLOAT ======== */
+.sticky-book{position:fixed;bottom:8rem;right:2rem;z-index:7000;display:none;flex-direction:column;align-items:flex-end;gap:.5rem}
+.sticky-book.show{display:flex}
+.sticky-sc{background:rgba(200,151,90,.12);border:1px solid var(--border2);color:var(--gold);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:.4rem .9rem;white-space:nowrap;backdrop-filter:blur(10px)}
+.sticky-btn{background:var(--gold);color:var(--bg);font-family:var(--f-body);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;padding:.7rem 1.4rem;text-decoration:none;font-weight:600;transition:all .3s;box-shadow:0 8px 30px rgba(200,151,90,.35)}
+.sticky-btn:hover{background:var(--gold2);box-shadow:0 12px 40px rgba(200,151,90,.5)}
+
+/* WhatsApp */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:8500;width:56px;height:56px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:all .3s;cursor:none;border:none}
+.wa-float:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 10px 35px rgba(37,211,102,.5)}
+.wa-popup{position:fixed;bottom:7rem;right:2rem;z-index:8400;width:295px;background:var(--bg2);border:1px solid var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;overflow:hidden}
+.wa-popup.open{display:block;animation:slideUp .35s var(--ease1) forwards}
+.wa-ph{background:var(--surface);padding:1rem 1.4rem;display:flex;align-items:center;gap:.9rem}
+.wa-av{width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wa-pn{font-size:12px;color:var(--cream);letter-spacing:.03em}
+.wa-ps{font-size:10px;color:var(--green);margin-top:1px}
+.wa-pc{margin-left:auto;background:none;border:none;color:var(--text3);cursor:none;font-size:1rem;transition:color .3s}
+.wa-pc:hover{color:var(--cream)}
+.wa-body{padding:1.3rem 1.5rem}
+.wa-bubble{background:var(--bg3);border:1px solid var(--border);padding:.85rem 1rem;font-size:.9rem;color:var(--text2);line-height:1.6;font-style:italic;margin-bottom:1rem;border-radius:0 8px 8px 8px}
+.wa-quick{display:flex;flex-direction:column;gap:.5rem}
+.wa-qb{background:none;border:1px solid var(--border);padding:.6rem 1rem;font-family:var(--f-body);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text2);cursor:none;text-align:left;transition:all .3s}
+.wa-qb:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,151,90,.04)}
+
+/* Exit */
+.exit-ov{position:fixed;inset:0;background:rgba(10,8,7,.88);z-index:9990;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px)}
+.exit-ov.open{display:flex;animation:fadeIn .4s ease}
+.exit-box{background:var(--bg2);border:1px solid var(--border2);max-width:490px;width:100%;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.exit-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.exit-top{padding:3.5rem 3rem 2rem;text-align:center;border-bottom:1px solid var(--border)}
+.exit-close{position:absolute;top:1rem;right:1.5rem;background:none;border:none;font-size:1.3rem;color:var(--text3);cursor:none;transition:color .3s}
+.exit-close:hover{color:var(--cream)}
+.exit-icon{font-size:2.5rem;margin-bottom:1rem}
+.exit-title{font-family:var(--f-display);font-size:3rem;color:var(--cream);line-height:.95}
+.exit-title em{color:var(--gold);font-style:normal}
+.exit-bot{padding:2rem 3rem 2.5rem;text-align:center}
+.exit-desc{font-size:.92rem;line-height:1.8;color:var(--text2);margin-bottom:1.5rem;font-weight:300}
+.exit-offer{border:1px solid var(--border2);background:rgba(200,151,90,.04);padding:1rem 1.5rem;margin-bottom:2rem}
+.exit-ol{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.exit-ov-val{font-family:var(--f-display);font-size:1.6rem;color:var(--gold)}
+.exit-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* Mobile */
+.mob-menu{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--bg2);border-left:1px solid var(--border);z-index:9900;padding:5rem 2.5rem 2rem;transition:right .45s var(--ease2);display:flex;flex-direction:column}
+.mob-menu.open{right:0}
+.mob-close{position:absolute;top:1.8rem;right:1.8rem;background:none;border:none;color:var(--text2);cursor:none;font-size:1.3rem;transition:color .3s}
+.mob-close:hover{color:var(--cream)}
+.mob-menu a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text2);text-decoration:none;padding:1rem 0;border-bottom:1px solid var(--border);transition:color .3s}
+.mob-menu a:hover{color:var(--gold)}
+
+/* === 960px TABLET === */
+@media(max-width:960px){
+  nav .nav-links{display:none}
+  .hbg{display:flex}
+  .nav-admin{display:none}
+  #about{grid-template-columns:1fr}
+  .about-img-col{height:300px}
+  #academy{grid-template-columns:1fr}
+  .ac-left{padding:4rem 6vw}
+  .ac-right{min-height:420px}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .testi-top{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .cf-row{grid-template-columns:1fr}
+  .sec{padding:4.5rem 6vw}
+  .svc-header{grid-template-columns:1fr}
+  .svc-big{display:none}
+  #hero{padding-top:78px;padding-bottom:70px}
+  .nav-book{padding:.6rem 1.2rem;font-size:9px}
+}
+/* === 640px LARGE MOBILE === */
+@media(max-width:640px){
+  .mbar{height:24px}
+  nav{top:24px;padding:.7rem 4vw}
+  #hero{padding-top:72px;padding-bottom:64px}
+  .hero-tag{margin-bottom:1.2rem;font-size:9px}
+  .hero-h1{font-size:clamp(2.8rem,12vw,4.5rem)}
+  .hero-desc{font-size:.92rem;margin-bottom:1.8rem}
+  .hero-btns{gap:1rem}
+  .hero-btns .btn-primary,.hero-btns .btn-outline{padding:.8rem 1.6rem;font-size:9px}
+  .hstat{padding:.7rem .4rem}
+  .hstat-n{font-size:clamp(1.1rem,5vw,1.8rem)}
+  .testi-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .exit-title{font-size:2.2rem}
+  .exit-top{padding:2.5rem 1.5rem 1.5rem}
+  .exit-bot{padding:1.5rem}
+  .ft-top{grid-template-columns:1fr}
+  .ac-card-top{padding:2rem 2rem}
+  .ac-card-body{padding:1.5rem 2rem}
+  .ac-card-foot{padding:0 2rem 2rem}
+  .sec{padding:3.5rem 5vw}
+  .sec-h2{font-size:clamp(2rem,8vw,3.5rem)}
+}
+/* === 480px SMALL MOBILE === */
+@media(max-width:480px){
+  .mbar{height:22px}
+  nav{top:22px;padding:.65rem 4vw}
+  #hero{padding-top:68px;padding-bottom:60px}
+  .hero-h1{font-size:clamp(2.4rem,13vw,3.8rem);margin-bottom:.4rem}
+  .scroll-ind{bottom:5.5rem}
+  .hstat{min-width:60px;padding:.6rem .3rem}
+  .hstat-l{display:none}
+  .about-img-col{height:240px}
+  .ac-right{min-height:380px}
+  .trust-row{flex-wrap:wrap}
+  .trust-c{min-width:45%}
+  .waPopup{width:calc(100vw - 2rem)!important;right:1rem!important}
+  .wa-popup{width:calc(100vw - 2rem);right:1rem}
+  .mob-menu{width:100%;border-left:none}
+  .port-feed{padding:0 3vw;gap:5px}
+  .pf-card{flex:0 0 calc((100vw - 6vw - 5px) / 2)}
+  .ft-top{gap:1.5rem}
+  .about-text-col{padding:3rem 5vw}
+  .sec-h2{font-size:clamp(1.8rem,10vw,3rem)}
+}
+/* === 360px VERY SMALL === */
+@media(max-width:360px){
+  .nav-book{display:none}
+  .hero-h1{font-size:2.4rem}
+  .hstat-n{font-size:1rem}
+  .cine-title{font-size:2.2rem}
+  .cine-tagline{letter-spacing:.2em;font-size:7px}
+}
+
+/* ======== SCROLLING GALLERY ======== */
+.scrolling-gallery{width:100vw;height:clamp(110px,18vw,180px);overflow:hidden;display:flex;align-items:center;background:var(--bg);position:relative;z-index:2;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 0}
+.scrolling-track{display:flex;white-space:nowrap;animation:gTick 35s linear infinite;gap:10px;padding-left:10px}
+.scrolling-track img{width:clamp(140px,22vw,240px);height:clamp(88px,14vw,150px);object-fit:cover;border-radius:2px;opacity:.8;transition:all .5s ease;filter:grayscale(15%) sepia(20%)}
+.scrolling-track img:hover{opacity:1;transform:scale(1.05);filter:grayscale(0) sepia(0);z-index:3;cursor:none;border:1px solid var(--gold)}
+@keyframes gTick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS & AMBIENT -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="scroll-bg-text" id="scrollBgText">CAPTURING ETERNITY</div>
+<div class="ambient-orb" id="ambientOrb"></div>
+
+<!-- CINEMATIC INTRO -->
+<div id="cineIntro" class="cine-intro">
+  <div class="cine-bar top"></div>
+  <div class="cine-bar bot"></div>
+  <div class="cine-content">
+    <svg viewBox="0 0 120 100" class="cine-logo-icon">
+      <path d="M 38 80 L 15 80 L 15 20 L 105 20 L 105 80 L 53 80 L 53 34 C 77 34, 77 62, 53 62" class="cine-logo-path" />
+    </svg>
+    <h1 class="cine-title">PARAKH</h1>
+    <p class="cine-tagline">Masters of Photographics</p>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MARQUEE -->
+<div class="mbar">
+  <div class="mtrack">
+    <span>Parakh Masters of Photographics</span><span class="mdot">◆</span>
+    <span>Gomti Nagar · Lucknow</span><span class="mdot">◆</span>
+    <span>Academy of Photography — Next Batch: 23 January 2026</span><span class="mdot">◆</span>
+    <span>Limited Seats</span><span class="mdot">◆</span>
+    <span>+91 86898 75523</span><span class="mdot">◆</span>
+    <span>Wedding · Fashion · Product · Portrait · Food · Landscape</span><span class="mdot">◆</span>
+    <span>Parakh Masters of Photographics</span><span class="mdot">◆</span>
+    <span>Gomti Nagar · Lucknow</span><span class="mdot">◆</span>
+    <span>Academy of Photography — Next Batch: 23 January 2026</span><span class="mdot">◆</span>
+    <span>Limited Seats</span><span class="mdot">◆</span>
+    <span>+91 86898 75523</span><span class="mdot">◆</span>
+    <span>Wedding · Fashion · Product · Portrait · Food · Landscape</span><span class="mdot">◆</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <svg viewBox="0 0 120 100" class="nav-logo-icon">
+      <path d="M 38 80 L 15 80 L 15 20 L 105 20 L 105 80 L 53 80 L 53 34 C 77 34, 77 62, 53 62" class="logo-path" />
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-m">PARAKH</span>
+      <span class="nav-logo-s">Masters of Photographics</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <div class="nav-r">
+    <a href="admin/index.html" class="nav-admin" target="_blank"><i>✧</i> ADMIN</a>
+    <a href="#contact" class="nav-book">Book Now</a>
+    <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#academy" onclick="closeMob()">Academy</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="admin/index.html" target="_blank" onclick="closeMob()" style="color:var(--gold);margin-top:1rem">⚙ Admin Panel</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-aperture">
+    <div class="aperture-ring"></div>
+    <div class="aperture-ring"></div>
+    <div class="aperture-ring"></div>
+    <div class="aperture-ring"></div>
+  </div>
+
+
+  <div class="hero-fade"></div>
+  <div class="hero-fade2"></div>
+
+  <div class="hero-content">
+    <p class="hero-tag">Gomti Nagar, Lucknow &nbsp;·&nbsp; Est. 2018</p>
+    <h1 class="hero-h1">
+      <span>CAPTURE</span>
+      <span class="gold-word">CREATE</span>
+      <span class="outline-word">STAND OUT</span>
+    </h1>
+    <p class="hero-desc">We don't take photographs. We architect visual legacies — for weddings, brands, and stories that deserve to be remembered forever.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Session ↗</a>
+      <a href="#portfolio" class="btn-outline">View Portfolio →</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll to Explore</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-n">500+</div><div class="hstat-l">Happy Clients</div></div>
+    <div class="hstat"><div class="hstat-n">1,200+</div><div class="hstat-l">Projects Done</div></div>
+    <div class="hstat"><div class="hstat-n">7+</div><div class="hstat-l">Years Active</div></div>
+    <div class="hstat"><div class="hstat-n">4.9★</div><div class="hstat-l">Avg Rating</div></div>
+    <div class="hstat"><div class="hstat-n">200+</div><div class="hstat-l">Academy Alumni</div></div>
+  </div>
+</section>
+
+<!-- SCROLLING GALLERY -->
+<div class="scrolling-gallery">
+  <div class="scrolling-track">
+    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1551024601-209a8ec30138?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1505934333218-8fe975f850c9?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1532712938736-e070d6eb828b?auto=format&fit=crop&w=400&q=80" alt="img">
+    <!-- Duplicate for seamless scroll -->
+    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1551024601-209a8ec30138?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1621252179027-94459d278660?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1505934333218-8fe975f850c9?auto=format&fit=crop&w=400&q=80" alt="img">
+    <img src="https://images.unsplash.com/photo-1532712938736-e070d6eb828b?auto=format&fit=crop&w=400&q=80" alt="img">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-col rv-left">
+    <div class="about-img-badge">
+      <div class="about-img-badge-n">7+</div>
+      <div class="about-img-badge-l">Years of Excellence</div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=900&q=85" alt="Parakh Photography Studio" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900&q=85'">
+  </div>
+  <div class="about-text-col">
+    <div class="rv">
+      <p class="sec-tag">Our Philosophy</p>
+      <h2 class="sec-h2">WHERE LIGHT<br>MEETS <em>ART</em></h2>
+    </div>
+    <blockquote class="about-quote rv d1">"We don't document moments. We sculpt them into visual poetry that transcends time."</blockquote>
+    <p class="sec-body rv d2">Parakh Masters of Photographics was born from obsession — a relentless pursuit of the perfect frame. Based in Gomti Nagar, Lucknow, we serve clients who demand the extraordinary: from royal weddings and fashion editorials to premium commercial campaigns.</p>
+    <div class="about-stats rv d3">
+      <div class="astat"><div class="astat-n">500+</div><div class="astat-l">Happy Clients</div></div>
+      <div class="astat"><div class="astat-n">7+</div><div class="astat-l">Years Active</div></div>
+      <div class="astat"><div class="astat-n">1,200+</div><div class="astat-l">Projects</div></div>
+      <div class="astat"><div class="astat-n">200+</div><div class="astat-l">Alumni</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="padding-bottom:0">
+  <div class="port-head rv">
+    <div>
+      <p class="sec-tag">Our Work</p>
+      <h2 class="sec-h2">THE <em>PORTFOLIO</em></h2>
+    </div>
+    <div class="filter-row">
+      <button class="fp on" data-filter="all">All</button>
+      <button class="fp" data-filter="wedding">Wedding</button>
+      <button class="fp" data-filter="fashion">Fashion</button>
+      <button class="fp" data-filter="product">Product</button>
+      <button class="fp" data-filter="portrait">Portrait</button>
+      <button class="fp" data-filter="food">Food</button>
+      <button class="fp" data-filter="landscape">Landscape</button>
+    </div>
+  </div>
+  <div class="port-feed-wrap">
+    <button class="pf-nav pf-nav-l" id="portNavL" onclick="pfScroll(-1)">&#8249;</button>
+    <div class="port-feed" id="portFeed"></div>
+    <button class="pf-nav pf-nav-r" id="portNavR" onclick="pfScroll(1)">&#8250;</button>
+  </div>
+</section>
+
+<!-- Portfolio Modal -->
+<div class="port-modal" id="portModal">
+  <div class="pm-inner">
+    <button class="pm-close" onclick="closeModal()">✕</button>
+    <img class="pm-img" id="modalImg" src="" alt="">
+    <div class="pm-foot">
+      <div>
+        <div class="pm-title" id="modalTitle"></div>
+        <div class="pm-cat" id="modalCat"></div>
+      </div>
+      <a href="#contact" class="btn-primary" onclick="closeModal()">Book Similar Shoot ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="sec">
+  <div class="svc-header">
+    <div class="rv">
+      <p class="sec-tag">What We Offer</p>
+      <h2 class="sec-h2">PREMIUM<br><em>SERVICES</em></h2>
+      <p class="sec-body" style="margin-top:1.5rem">Each project is bespoke — conceived, directed and delivered with the precision of a luxury creative house. No packages. Only experiences.</p>
+    </div>
+    <div class="svc-big rv-right">SHOOT</div>
+  </div>
+  <div class="svc-grid rv">
+    <div class="sc"><div class="sc-num">01</div><div class="sc-ico">💍</div><div class="sc-name">WEDDING</div><div class="sc-desc">Full wedding coverage — mehendi to reception. Cinematic narratives that preserve your most precious memories for generations.</div><div class="sc-link">Inquire for Pricing →</div></div>
+    <div class="sc"><div class="sc-num">02</div><div class="sc-ico">👗</div><div class="sc-name">FASHION</div><div class="sc-desc">High-fashion and editorial shoots for brands, designers and models. Concepts that command attention and define identity.</div><div class="sc-link">Inquire for Pricing →</div></div>
+    <div class="sc"><div class="sc-num">03</div><div class="sc-ico">📦</div><div class="sc-name">PRODUCT</div><div class="sc-desc">E-commerce and brand imagery that converts. Clean, creative, catalogue-ready work that elevates your commercial presence.</div><div class="sc-link">Inquire for Pricing →</div></div>
+    <div class="sc"><div class="sc-num">04</div><div class="sc-ico">🍽️</div><div class="sc-name">FOOD</div><div class="sc-desc">Mouthwatering imagery styled to perfection — for restaurants, delivery platforms, menus and national food brands.</div><div class="sc-link">Inquire for Pricing →</div></div>
+    <div class="sc"><div class="sc-num">05</div><div class="sc-ico">🧍</div><div class="sc-name">PORTRAIT</div><div class="sc-desc">Professional headshots, personal branding and family sessions. We capture the essence of who you truly are.</div><div class="sc-link">Inquire for Pricing →</div></div>
+    <div class="sc"><div class="sc-num">06</div><div class="sc-ico">🌄</div><div class="sc-name">LANDSCAPE</div><div class="sc-desc">Breathtaking imagery for hospitality brands, luxury travel clients, tourism boards and documentary projects.</div><div class="sc-link">Inquire for Pricing →</div></div>
+  </div>
+</section>
+
+<!-- SCARCITY BAR -->
+<div class="scarcity rv">
+  <div>
+    <div class="sc-bar-t"><span class="sc-dot"></span>Only 5 Slots Left This Month</div>
+    <div class="sc-bar-s">Booking slots filling fast — secure your date now</div>
+  </div>
+  <div class="sc-bar-r">
+    <a href="#contact" class="sc-bar-btn">Reserve Date →</a>
+  </div>
+</div>
+
+<!-- ACADEMY -->
+<section id="academy">
+  <div class="ac-left">
+    <div class="rv">
+      <div class="ac-tag-badge"><div class="ac-dot"></div>Now Enrolling · Limited Seats</div>
+      <p class="sec-tag">Learn From The Best</p>
+      <h2 class="sec-h2">ACADEMY OF<br><em>PHOTOGRAPHY</em></h2>
+      <p class="sec-body" style="margin-top:1.5rem">Our weekend program turns passion into profession — without leaving your current life. Eight intense weekends. One complete career transformation.</p>
+    </div>
+    <div class="ac-feats rv d1">
+      <div class="ac-feat"><div class="ac-feat-i">📅</div><div><div class="ac-feat-t">2 Months Weekend Classes</div><div class="ac-feat-d">Saturdays &amp; Sundays — 8 intensive weekends of hands-on practice</div></div></div>
+      <div class="ac-feat"><div class="ac-feat-i">📸</div><div><div class="ac-feat-t">Camera to Career</div><div class="ac-feat-d">From exposure basics to running a full photography business</div></div></div>
+      <div class="ac-feat"><div class="ac-feat-i">🎓</div><div><div class="ac-feat-t">Diploma + Portfolio</div><div class="ac-feat-d">A certified diploma and curated professional portfolio on completion</div></div></div>
+      <div class="ac-feat"><div class="ac-feat-i">🤝</div><div><div class="ac-feat-t">Direct Mentorship</div><div class="ac-feat-d">Learn personally from the master — not assistants or pre-recorded videos</div></div></div>
+    </div>
+  </div>
+  <div class="ac-right rv-right">
+    <div class="ac-card">
+      <div class="ac-card-top">
+        <div class="ac-card-title">UPCOMING<br>BATCH</div>
+        <div class="ac-card-sub">Academy of Photography · 2026</div>
+      </div>
+      <div class="ac-card-body">
+        <div class="ac-row"><span class="ac-key">Batch Starts</span><span class="ac-val">23 JAN 2026</span></div>
+        <div class="ac-row"><span class="ac-key">Duration</span><span class="ac-val">2 Months</span></div>
+        <div class="ac-row"><span class="ac-key">Schedule</span><span class="ac-val">Sat &amp; Sun</span></div>
+        <div class="ac-row"><span class="ac-key">Format</span><span class="ac-val">Offline · Lucknow</span></div>
+        <div class="ac-row"><span class="ac-key">Certificate</span><span class="ac-val">Diploma ✓</span></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:.6rem"><span class="ac-key">Seats Remaining</span><span style="font-family:var(--f-display);font-size:1.2rem;color:var(--red)">5 / 20</span></div>
+          <div class="seat-track"><div class="seat-fill"></div></div>
+          <div class="seat-note">⚠ Filling fast — apply now</div>
+        </div>
+      </div>
+      <div class="ac-card-foot">
+        <a href="https://wa.me/918689875523?text=Hi%2C%20I%20want%20to%20apply%20for%20the%20Photography%20Academy%20batch%20starting%2023%20January%202026." target="_blank" class="btn-primary" style="width:100%;justify-content:center">Apply for This Batch ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="sec">
+  <div class="testi-top">
+    <div class="rv"><p class="sec-tag">Client Stories</p><h2 class="sec-h2">WHAT THEY<br><em>SAY</em></h2></div>
+    <div class="trust-row rv d2">
+      <div class="trust-c"><div class="trust-n">500+</div><div class="trust-l">Clients</div></div>
+      <div class="trust-c"><div class="trust-n">1,200+</div><div class="trust-l">Projects</div></div>
+      <div class="trust-c"><div class="trust-n">7+</div><div class="trust-l">Years</div></div>
+      <div class="trust-c"><div class="trust-n">4.9★</div><div class="trust-l">Rating</div></div>
+      <div class="trust-c"><div class="trust-n">200+</div><div class="trust-l">Alumni</div></div>
+    </div>
+  </div>
+  <div class="testi-grid rv d1">
+    <div class="tc"><div class="stars">★ ★ ★ ★ ★</div><div class="tq">"</div><div class="tt">Parakh captured our wedding in a way we never imagined. Every frame is a work of art — cinematic, emotional and deeply personal. Truly the finest photography studio in all of Lucknow.</div><div class="ta"><div class="tav">AR</div><div><div class="tname">Aryan &amp; Riya Sharma</div><div class="trole">Wedding Clients · Delhi NCR</div></div></div></div>
+    <div class="tc"><div class="stars">★ ★ ★ ★ ★</div><div class="tq">"</div><div class="tt">The academy changed my life completely. In two months I went from zero to shooting paid gigs. The mentorship is world-class and the curriculum is extraordinarily practical and industry-ready.</div><div class="ta"><div class="tav">NK</div><div><div class="tname">Nandini Kapoor</div><div class="trole">Academy Graduate · Batch 2024</div></div></div></div>
+    <div class="tc"><div class="stars">★ ★ ★ ★ ★</div><div class="tq">"</div><div class="tt">Our product images went completely viral after Parakh's shoot. Sales doubled in the very first month. The quality, creative direction and attention to detail is simply unmatched anywhere in the region.</div><div class="ta"><div class="tav">MJ</div><div><div class="tname">Mehul Jain</div><div class="trole">Brand Owner · Lucknow</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="rv" style="text-align:center;max-width:600px;margin:0 auto 5rem">
+    <p class="sec-tag center">Begin Here</p>
+    <h2 class="sec-h2" style="text-align:center">BOOK YOUR<br><em>SESSION</em></h2>
+    <p class="sec-body" style="text-align:center;margin:1.5rem auto 0">Tell us about your vision. We craft the perfect photography experience tailored entirely to you.</p>
+  </div>
+  <div class="contact-inner">
+    <div class="rv">
+      <div class="ci-list">
+        <div class="ci-item"><div class="ci-ico">📍</div><div><div class="ci-lbl">Studio Location</div><div class="ci-val">Gomti Nagar, Lucknow<br>Uttar Pradesh, India</div></div></div>
+        <div class="ci-item"><div class="ci-ico">📞</div><div><div class="ci-lbl">Call or WhatsApp</div><div class="ci-val"><a href="tel:+918689875523">+91 86898 75523</a></div></div></div>
+        <div class="ci-item"><div class="ci-ico">🌐</div><div><div class="ci-lbl">Website</div><div class="ci-val">parakhmasterofphotographics.com</div></div></div>
+        <div class="ci-item"><div class="ci-ico">🕐</div><div><div class="ci-lbl">Studio Hours</div><div class="ci-val">Monday – Sunday: 9:00 AM – 8:00 PM</div></div></div>
+      </div>
+      <div class="map-box">
+        <div style="font-size:1.8rem">📍</div>
+        <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)">Gomti Nagar, Lucknow</div>
+        <a class="map-lnk" href="https://maps.google.com/?q=Gomti+Nagar,+Lucknow" target="_blank">Open in Google Maps →</a>
+      </div>
+    </div>
+    <form class="cform rv d2" id="contactForm">
+      <div class="cf-row">
+        <div class="cfg"><label class="cfl" for="fn">Full Name *</label><input class="cfi" id="fn" type="text" placeholder="Your full name" required></div>
+        <div class="cfg"><label class="cfl" for="ph">Phone Number *</label><input class="cfi" id="ph" type="tel" placeholder="+91 98765 43210" required></div>
+      </div>
+      <div class="cf-row">
+        <div class="cfg"><label class="cfl" for="em">Email Address</label><input class="cfi" id="em" type="email" placeholder="your@email.com"></div>
+        <div class="cfg"><label class="cfl" for="sv">Service Required *</label>
+          <select class="cfs" id="sv" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Wedding Photography</option>
+            <option>Fashion &amp; Editorial</option>
+            <option>Product Photography</option>
+            <option>Food Photography</option>
+            <option>Portrait Session</option>
+            <option>Landscape Photography</option>
+            <option>Academy Enrollment</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="cf-row">
+        <div class="cfg cf-full"><label class="cfl" for="ms">Tell Us About Your Project</label><textarea class="cfta" id="ms" placeholder="Preferred date, location, concept, requirements..."></textarea></div>
+      </div>
+      <button type="submit" class="cfsub">Send via WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <span class="ft-logo">PARAKH</span>
+      <div class="ft-logo-s">Masters of Photographics</div>
+      <p class="ft-desc">Premium visual storytelling from the heart of Gomti Nagar, Lucknow. Crafting images that outlast the moment.</p>
+      <div class="ft-soc">
+        <a href="https://instagram.com" target="_blank" class="ft-s">IG</a>
+        <a href="https://facebook.com" target="_blank" class="ft-s">FB</a>
+        <a href="https://youtube.com" target="_blank" class="ft-s">YT</a>
+        <a href="https://wa.me/918689875523" target="_blank" class="ft-s">WA</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-ch">Navigate</div>
+      <ul class="ft-lnks"><li><a href="#about">About Us</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#services">Services</a></li><li><a href="#academy">Academy</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div>
+      <div class="ft-ch">Services</div>
+      <ul class="ft-lnks"><li><a href="#services">Wedding</a></li><li><a href="#services">Fashion</a></li><li><a href="#services">Product</a></li><li><a href="#services">Food</a></li><li><a href="#services">Portrait</a></li><li><a href="#services">Landscape</a></li></ul>
+    </div>
+    <div>
+      <div class="ft-ch">Contact</div>
+      <ul class="ft-lnks"><li><a href="tel:+918689875523">+91 86898 75523</a></li><li><a href="https://wa.me/918689875523" target="_blank">WhatsApp</a></li><li><a href="#contact">Book Session</a></li><li><a href="#academy">Join Academy</a></li><li><a href="admin/index.html" target="_blank">Admin Panel</a></li></ul>
+      <div style="margin-top:1.5rem;padding:1rem 1.2rem;border:1px solid var(--border)">
+        <div style="font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);margin-bottom:4px">Next Batch</div>
+        <div style="font-family:var(--f-display);font-size:1.2rem;color:var(--gold)">23 JAN 2026</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:2px">Only 5 seats left</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2025 Parakh Masters of Photographics. All rights reserved.</div>
+    <div class="ft-copy">Gomti Nagar · Lucknow · Uttar Pradesh · India</div>
+  </div>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky-book" id="stickyBook">
+  <div class="sticky-sc">⚡ 5 Slots Left This Month</div>
+  <a href="#contact" class="sticky-btn">Book Now →</a>
+</div>
+
+<!-- WHATSAPP -->
+<button class="wa-float" onclick="toggleWa()" aria-label="WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</button>
+<div class="wa-popup" id="waPopup">
+  <div class="wa-ph">
+    <div class="wa-av"><svg width="19" height="19" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+    <div><div class="wa-pn">Parakh Photography</div><div class="wa-ps">● Online Now</div></div>
+    <button class="wa-pc" onclick="toggleWa()">✕</button>
+  </div>
+  <div class="wa-body">
+    <div class="wa-bubble">Hi! 👋 I'd like to know about photography services or the Academy.</div>
+    <div class="wa-quick">
+      <button class="wa-qb" onclick="waMsg('shoot')">📷 Book a Photography Shoot</button>
+      <button class="wa-qb" onclick="waMsg('academy')">🎓 Join the Academy</button>
+      <button class="wa-qb" onclick="waMsg('pricing')">💬 Ask About Pricing</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXIT POPUP -->
+<div class="exit-ov" id="exitPopup">
+  <div class="exit-box">
+    <div class="exit-top">
+      <button class="exit-close" onclick="closeExit()">✕</button>
+      <div class="exit-icon">📸</div>
+      <h3 class="exit-title">WAIT.<br><em>DON'T LEAVE.</em></h3>
+    </div>
+    <div class="exit-bot">
+      <p class="exit-desc">One conversation is all it takes. Let us understand your vision — completely free, zero obligation.</p>
+      <div class="exit-offer"><div class="exit-ol">Complimentary Offer</div><div class="exit-ov-val">Free 15-Min Consultation Call</div></div>
+      <div class="exit-btns">
+        <a href="https://wa.me/918689875523?text=Hi%2C%20I%27d%20like%20a%20free%20consultation." target="_blank" class="btn-primary" onclick="closeExit()">Claim Free Call ↗</a>
+        <button class="btn-outline" onclick="closeExit()">Maybe Later</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+if(cur && ring) {
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}animRing();
+  document.querySelectorAll('a,button,.fp,.sc,.tc,.ac-feat,.ci-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';cur.style.background='rgba(200,151,90,.5)';ring.style.width='60px';ring.style.height='60px';ring.style.borderColor='rgba(200,151,90,.6)'});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur.style.background='var(--gold)';ring.style.width='38px';ring.style.height='38px';ring.style.borderColor='rgba(200,151,90,.4)'});
+  });
+}
+
+/* ── SCROLL EFFECTS ── */
+const nav=document.getElementById('mainNav'),stk=document.getElementById('stickyBook');
+const scrollProg=document.getElementById('scrollProgress');
+const sbg=document.getElementById('scrollBgText');
+const orb=document.getElementById('ambientOrb');
+const heroC=document.querySelector('.hero-content');
+const abtImg=document.querySelector('.about-img-col img');
+
+window.addEventListener('scroll',()=>{
+  let s = window.scrollY;
+  // Nav
+  nav.classList.toggle('stuck',s>60);
+  if(!window.disableSticky) stk.classList.toggle('show',s>600);
+  
+  // Scroll Progress
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  if(scrollProg) scrollProg.style.width = ((s/height)*100) + "%";
+
+  // Large BG Text Parallax
+  if(sbg) sbg.style.transform = `translateX(${-s * 0.4}px)`;
+
+  // Ambient Orb floating feeling
+  if(orb) orb.style.transform = `translateY(${s * 0.2}px)`;
+
+  // Hero Content Fade & Blur Parallax
+  if(heroC && s < window.innerHeight) {
+    heroC.style.opacity = 1 - (s / 500);
+    heroC.style.transform = `translateY(${s * 0.35}px)`;
+    heroC.style.filter = `blur(${s * 0.015}px)`;
+  } else if (heroC) {
+    heroC.style.opacity = 0;
+  }
+
+  // About Image Parallax Scaling
+  if(abtImg) {
+    const rect = abtImg.getBoundingClientRect();
+    if(rect.top < window.innerHeight && rect.bottom > 0) {
+      abtImg.style.transform = `translateY(${(rect.top - window.innerHeight/2) * 0.15}px) scale(1.08)`;
+    }
+  }
+
+},{passive:true});
+
+/* ── CINEMATIC INTRO ── */
+(function(){
+  // Add lock class on start
+  document.body.classList.add('intro-lock');
+
+  function unlockPage() {
+    const intro = document.getElementById('cineIntro');
+    if(!intro || intro.classList.contains('loaded')) return;
+    intro.classList.add('loaded');
+    setTimeout(function() {
+      document.body.classList.remove('intro-lock','locked');
+      // ensure page is scrollable
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }, 900);
+  }
+
+  // Start intro timer as soon as DOM is ready — don't wait for images
+  var started = false;
+  function startTimer() {
+    if(started) return;
+    started = true;
+    setTimeout(unlockPage, 2600);
+  }
+
+  if(document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startTimer);
+  } else {
+    startTimer();
+  }
+
+  // Hard safety net — always unlock after 6s no matter what
+  setTimeout(function() {
+    document.body.classList.remove('intro-lock','locked');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    var intro = document.getElementById('cineIntro');
+    if(intro) { intro.classList.add('loaded'); intro.style.display='none'; }
+  }, 6000);
+})();
+
+/* ── REVEAL ── */
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.07});
+document.querySelectorAll('.rv,.rv-left,.rv-right,.rv-scale').forEach(el=>ro.observe(el));
+
+/* ── MOBILE ── */
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mobMenu').classList.add('open'));
+document.getElementById('mobClose').addEventListener('click',closeMob);
+function closeMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+/* ── PORTFOLIO INSTAGRAM ── */
+let items = [];
+
+async function loadDynamicData() {
+  try {
+    const res = await fetch('/api/portfolio');
+    if (res.ok) {
+      items = (await res.json()).map(i => ({cat: i.category, title: i.title, img: i.imgUrl}));
+      buildGrid('all');
+    }
+    const setRes = await fetch('/api/settings');
+    if (setRes.ok) { applySettings(await setRes.json()); }
+  } catch(e) { console.error('Failed to load data', e); }
+}
+
+function applySettings(settings) {
+  if(settings.s_marquee === 'false') {
+    document.querySelector('.mbar').style.display = 'none';
+    document.getElementById('mainNav').style.top = '0';
+  }
+  if(settings.s_whatsapp === 'false') {
+    const waFloat = document.querySelector('.wa-float');
+    if(waFloat) waFloat.style.display = 'none';
+    const waPopup = document.getElementById('waPopup');
+    if(waPopup) waPopup.style.display = 'none';
+  }
+  if(settings.s_exit === 'false') window.disableExitIntent = true;
+  if(settings.s_scarcity === 'false') { const sc = document.querySelector('.scarcity'); if(sc) sc.style.display = 'none'; }
+  if(settings.s_sticky === 'false') { window.disableSticky = true; const sticky = document.getElementById('stickyBook'); if(sticky) sticky.style.display = 'none'; }
+  if(settings.s_cursor === 'false') {
+    document.getElementById('cursor').style.display = 'none';
+    document.getElementById('cursor-ring').style.display = 'none';
+    document.body.style.cursor = 'auto';
+    document.querySelectorAll('a,button,.fp,.pi,.sc,.tc,.ac-feat,.ci-item').forEach(el=>el.style.cursor='pointer');
+  }
+  if(settings.s_academy === 'false') { const ac = document.getElementById('academy'); if(ac) ac.style.display = 'none'; }
+}
+
+loadDynamicData();
+
+let currentFilter = 'all';
+
+function buildGrid(filter) {
+  currentFilter = filter;
+  const g = document.getElementById('portFeed');
+  const list = filter === 'all' ? items : items.filter(i => i.cat === filter);
+  if(!g) return;
+  g.innerHTML = list.map((item, idx) => `
+    <div class="pf-card" onclick="openModal(${idx},'${filter}')">
+      <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.parentElement.style.background='var(--bg3)'">
+      <div class="pf-ov">
+        <div class="pf-cat">${item.cat}</div>
+        <div class="pf-title">${item.title}</div>
+      </div>
+    </div>`).join('');
+  g.scrollLeft = 0;
+  initDragScroll(g);
+}
+
+/* Smooth drag-to-scroll */
+function initDragScroll(el) {
+  let isDown = false, startX = 0, scrollStart = 0, velX = 0, lastX = 0, rafId;
+  el.addEventListener('mousedown', e => {
+    isDown = true; el.classList.add('dragging');
+    startX = e.pageX - el.offsetLeft; scrollStart = el.scrollLeft;
+    velX = 0; lastX = e.pageX; cancelAnimationFrame(rafId);
+  });
+  el.addEventListener('mouseleave', () => { if(!isDown) return; isDown = false; el.classList.remove('dragging'); momentum(el); });
+  el.addEventListener('mouseup',    () => { if(!isDown) return; isDown = false; el.classList.remove('dragging'); momentum(el); });
+  el.addEventListener('mousemove', e => {
+    if(!isDown) return; e.preventDefault();
+    const x = e.pageX - el.offsetLeft;
+    el.scrollLeft = scrollStart - (x - startX);
+    velX = e.pageX - lastX; lastX = e.pageX;
+  });
+  function momentum(el) {
+    if(Math.abs(velX) < 1) return;
+    velX *= 0.92;
+    el.scrollLeft -= velX;
+    rafId = requestAnimationFrame(() => momentum(el));
+  }
+}
+
+/* Arrow scroll — 3 cards per click */
+window.pfScroll = function(dir) {
+  const feed = document.getElementById('portFeed');
+  if(!feed) return;
+  const card = feed.querySelector('.pf-card');
+  if(!card) return;
+  const step = (card.offsetWidth + 10) * 3;
+  feed.style.scrollBehavior = 'smooth';
+  feed.scrollLeft += dir * step;
+};
+
+document.querySelectorAll('.fp').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.fp').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  buildGrid(btn.dataset.filter);
+}));
+
+/* ── MODAL ── */
+let currentItems=items;
+window.openModal=function(idx,filter){
+  const list=filter==='all'?items:items.filter(i=>i.cat===filter);
+  const item=list[idx]||items[idx];
+  if(!item)return;
+  document.getElementById('modalImg').src=item.img.replace('w=800','w=1400');
+  document.getElementById('modalTitle').textContent=item.title;
+  document.getElementById('modalCat').textContent=item.cat.toUpperCase();
+  document.getElementById('portModal').classList.add('open');
+  document.body.style.overflow='hidden';
+};
+window.closeModal=function(){document.getElementById('portModal').classList.remove('open');document.body.style.overflow=''};
+document.getElementById('portModal').addEventListener('click',e=>{if(e.target===document.getElementById('portModal'))closeModal()});
+
+/* ── WHATSAPP ── */
+window.toggleWa=function(){document.getElementById('waPopup').classList.toggle('open')};
+window.waMsg=function(t){
+  const m={shoot:'Hi%2C%20I%20want%20to%20book%20a%20shoot.',academy:'Hi%2C%20I%20want%20to%20join%20the%20Photography%20Academy.',pricing:'Hi%2C%20I%20want%20to%20know%20the%20pricing.'};
+  window.open('https://wa.me/918689875523?text='+m[t],'_blank');
+};
+
+/* ── FORM ── */
+document.getElementById('contactForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const n=document.getElementById('fn').value,p=document.getElementById('ph').value,em=document.getElementById('em').value,s=document.getElementById('sv').value,ms=document.getElementById('ms').value;
+  
+  const btn = e.target.querySelector('button[type="submit"]');
+  const originalTxt = btn.innerText;
+  btn.innerText = "Submitting...";
+  
+  try {
+    const res = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: n, phone: p, email: em, service: s, message: ms })
+    });
+    if (res.ok) {
+        alert("Inquiry submitted successfully! We will review it shortly. You can also reach out via WhatsApp.");
+        e.target.reset();
+    } else {
+        alert("Something went wrong. Please try again or use WhatsApp.");
+    }
+  } catch(err) {
+    alert("Connection error. Please try again or reach out via WhatsApp directly.");
+  } finally {
+    btn.innerText = originalTxt;
+  }
+});
+
+/* ── EXIT INTENT ── */
+let shown=false;
+document.addEventListener('mouseleave',e=>{
+  if(window.disableExitIntent) return;
+  if(e.clientY<40&&!shown){shown=true;setTimeout(()=>document.getElementById('exitPopup').classList.add('open'),500)}
+});
+window.closeExit=function(){document.getElementById('exitPopup').classList.remove('open')};
+document.getElementById('exitPopup').addEventListener('click',e=>{if(e.target===document.getElementById('exitPopup'))closeExit()});
+
+/* ── 3D CARD TILT ── */
+document.querySelectorAll('.tc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`translateY(-8px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+});
+</script>
+</body>
+</html>
